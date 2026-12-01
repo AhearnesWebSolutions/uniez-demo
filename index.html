@@ -90,10 +90,11 @@ footer a { color: var(--text2); }
       </div>
     </div>
     <section class="video" id="demo" aria-label="Demo video">
-  <div class="phone"><video controls playsinline preload="metadata" poster="media/today.jpg">
+  <div class="phone"><video controls autoplay muted playsinline preload="auto" poster="media/today.jpg">
     <source src="media/demo.mp4" type="video/mp4">
     Your browser can't play this video. <a href="media/demo.mp4">Download it</a> instead.
   </video></div>
+  <script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const v = document.currentScript.parentNode.querySelector("video"); v.removeAttribute("autoplay"); v.pause(); }</script>
   <p class="note">Recorded on an Android phone in a demo account. Every entry was added by hand for the recording.</p>
 </section>
   </header>
