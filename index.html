@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniEZ: a student's whole week in one app</title>
+<meta name="description" content="UniEZ is a phone app that puts a student&#39;s whole week in one place: college timetable, training, part-time work and everything else.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UniEZ: a student's whole week in one app">
+<meta property="og:description" content="UniEZ is a phone app that puts a student&#39;s whole week in one place: college timetable, training, part-time work and everything else.">
+<meta property="og:url" content="https://ahearneswebsolutions.github.io/uniez-demo/">
+<meta property="og:image" content="https://ahearneswebsolutions.github.io/uniez-demo/media/today.jpg">
+<meta name="theme-color" content="#08080A">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+@font-face { font-family: "Sora"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/Sora_600SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Sora"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Sora_700Bold.ttf") format("truetype"); }
+@font-face { font-family: "Manrope"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Manrope_400Regular.ttf") format("truetype"); }
+@font-face { font-family: "Manrope"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/Manrope_600SemiBold.ttf") format("truetype"); }
+:root {
+  color-scheme: dark;
+  --bg: #08080A; --bar: #0D0D10; --card: rgba(255,255,255,0.03); --hair: rgba(255,255,255,0.07);
+  --raised: rgba(255,255,255,0.06); --border: rgba(255,255,255,0.09); --strong: rgba(255,255,255,0.14);
+  --text: #ECEBEF; --text2: #98969E; --text3: #807E86;
+  --grape: #563489; --grape-text: #B4A0D4; --grape-line: #7458A3; --ghost: rgba(255,255,255,0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 Manrope, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1040px; margin: 0 auto; padding: 0 20px 72px; }
+h1, h2, h3, .num { font-family: Sora, system-ui, sans-serif; letter-spacing: -0.01em; }
+h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; margin: 0 0 16px; font-weight: 700; }
+h2 { font-size: 24px; margin: 0 0 20px; font-weight: 600; }
+h3 { font-size: 17px; margin: 0 0 8px; font-weight: 600; }
+p { margin: 0 0 12px; }
+a { color: var(--grape-text); }
+a:focus-visible, video:focus-visible { outline: 2px solid var(--grape-line); outline-offset: 3px; border-radius: 6px; }
+section { margin-top: 72px; }
+.hero { padding-top: 64px; display: grid; grid-template-columns: 1fr; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text2); font: 600 15px Sora, sans-serif; }
+.brand img { width: 40px; height: 40px; }
+.lead { font-size: 19px; color: var(--text2); max-width: 640px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.button { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border-radius: 12px; font-weight: 600; text-decoration: none; color: var(--text); }
+.button.primary { background: var(--grape); color: #fff; }
+.button.primary:hover { background: #613b9a; }
+.button.ghost { background: var(--ghost); }
+.button.ghost:hover { background: rgba(255,255,255,0.12); }
+.card { background: var(--card); border: 1px solid var(--hair); border-radius: 18px; padding: 22px; }
+.note { color: var(--text3); font-size: 14px; }
+.video { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.phone { width: min(340px, 86vw, calc(36vh + 20px)); padding: 10px; border-radius: 40px; background: #121216; border: 1px solid var(--strong); box-shadow: 0 30px 80px rgba(86,52,137,0.25); }
+.phone video { display: block; width: 100%; border-radius: 30px; background: #000; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.features p { color: var(--text2); font-size: 15px; margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; background: var(--raised); font-size: 12px; font-weight: 600; color: var(--text); }
+.tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 240px); gap: 18px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+.shots figure { margin: 0; scroll-snap-align: start; }
+.shots img { display: block; width: 100%; border-radius: 22px; border: 1px solid var(--border); background: var(--bar); }
+.shots figcaption { margin-top: 10px; font-size: 14px; color: var(--text2); }
+.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; }
+.stack ul { margin: 0; padding-left: 18px; color: var(--text2); font-size: 15px; }
+.stack li { margin-bottom: 6px; }
+.stack li::marker { color: var(--grape-line); }
+.try { border-color: rgba(116,88,163,0.45); background: rgba(116,88,163,0.10); }
+.try p { color: var(--text2); max-width: 680px; }
+footer { border-top: 1px solid var(--border); margin-top: 72px; padding-top: 24px; color: var(--text3); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+footer a { color: var(--text2); }
+@media (min-width: 860px) {
+  .hero.with-video { grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+  .hero.with-video .video { margin-top: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero with-video">
+    <div>
+      <div class="brand"><img src="img/mark.png" alt="" width="40" height="40">UniEZ</div>
+      <h1>A student's whole week, in one calm app.</h1>
+      <p class="lead">UniEZ is a phone app that puts a student&#39;s whole week in one place: college timetable, training, part-time work and everything else. Tick things off, log workouts, track work hours and pay, and find free time between it all.</p>
+      <p class="lead">Designed and built solo by a second-year Business Information Systems student at University College Cork, with Expo, TypeScript and Supabase.</p>
+      <div class="buttons">
+      <a class="button primary" href="#demo">Watch the demo</a>
+      <a class="button ghost" href="#built">How it's built</a>
+      </div>
+    </div>
+    <section class="video" id="demo" aria-label="Demo video">
+  <div class="phone"><video controls playsinline preload="metadata" poster="media/today.jpg">
+    <source src="media/demo.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="media/demo.mp4">Download it</a> instead.
+  </video></div>
+  <p class="note">Recorded on an Android phone in a demo account. Every entry was added by hand for the recording.</p>
+</section>
+  </header>
+
+  <section aria-labelledby="what-h">
+    <h2 id="what-h">What it does</h2>
+    <div class="features">
+      <article class="card"><div class="tags"><span class="tag" style="--c:#6CB4F5"><i></i>College</span><span class="tag" style="--c:#F5A35C"><i></i>Training</span><span class="tag" style="--c:#E77FB0"><i></i>Work</span><span class="tag" style="--c:#8FD3C1"><i></i>Other</span></div><h3>One week, one screen</h3><p>Today and Week views pull everything together. Tick things off as you go, see clashes before they happen, and find the free hours between them.</p></article>
+      <article class="card"><div class="tags"><span class="tag" style="--c:#6CB4F5"><i></i>College</span></div><h3>Timetable and Canvas, synced</h3><p>Paste the UCC timetable and Canvas calendar links once. UniEZ fetches them every 15 minutes, keeps only what changed, and lists assignments by due date.</p></article>
+      <article class="card"><div class="tags"><span class="tag" style="--c:#F5A35C"><i></i>Training</span></div><h3>Workouts that add up</h3><p>Rowing machine, water rowing and any other sport. The split per 500 m is worked out as you type, and totals become week, month and year charts. Concept2 and Strava sync in, never twice.</p></article>
+      <article class="card"><div class="tags"><span class="tag" style="--c:#E77FB0"><i></i>Work</span></div><h3>Rota emails become shifts</h3><p>Forward your rota emails to a private address and the shifts appear. Log when you actually finished, then see your hours and pay before tax for the work week.</p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="screens-h">
+  <h2 id="screens-h">Screens</h2>
+  <div class="shots">
+    <figure><img src="media/today.jpg" alt="Today: classes, training and shifts in one list, with free time found for you." loading="lazy"><figcaption>Today: classes, training and shifts in one list, with free time found for you.</figcaption></figure>
+    <figure><img src="media/calendar.jpg" alt="Calendar: the week at a glance, with a warning when two things clash." loading="lazy"><figcaption>Calendar: the week at a glance, with a warning when two things clash.</figcaption></figure>
+    <figure><img src="media/log-erg.jpg" alt="Log an erg piece: the average split works itself out as you type." loading="lazy"><figcaption>Log an erg piece: the average split works itself out as you type.</figcaption></figure>
+    <figure><img src="media/training.jpg" alt="Training: week, month, year and all-time totals, drawn as charts." loading="lazy"><figcaption>Training: week, month, year and all-time totals, drawn as charts.</figcaption></figure>
+    <figure><img src="media/work.jpg" alt="Work: shifts from rota emails or added by hand, with hours and pay before tax." loading="lazy"><figcaption>Work: shifts from rota emails or added by hand, with hours and pay before tax.</figcaption></figure>
+  </div>
+  
+</section>
+
+  <section id="built" aria-labelledby="built-h">
+    <h2 id="built-h">How it's built</h2>
+    <div class="stack">
+      <div class="card"><h3>App</h3><ul><li>Expo and React Native, written in TypeScript, with Expo Router</li><li>Reanimated motion and haptics for a calm, tactile feel</li><li>Offline cache in SQLite, so saved data still shows with no signal</li><li>Live sync between devices over private Realtime channels</li><li>Dark and light themes from one set of design tokens</li></ul></div>
+      <div class="card"><h3>Backend</h3><ul><li>Supabase Postgres with row-level security on every table, scoped to the signed-in user</li><li>Column grants: the app can never read a secret column or write one the server owns</li><li>Edge Functions in TypeScript for syncing, email intake, connections and account deletion</li><li>Scheduled syncs with pg_cron, authenticated by their own secret</li><li>Sign-in with one-time email codes or Google (PKCE)</li></ul></div>
+      <div class="card"><h3>Data and integrations</h3><ul><li>iCalendar parser for the UCC timetable and Canvas, with Dublin time zones handled</li><li>Inbound email webhook that parses rota emails into shifts, safely handling re-sends</li><li>Concept2 Logbook and Strava connections with OAuth</li><li>Access tokens and feed links encrypted at rest (AES-256-GCM)</li><li>Feed fetching that refuses internal addresses and re-checks every redirect</li></ul></div>
+      <div class="card"><h3>Quality</h3><ul><li>597 automated tests (Jest), all passing</li><li>Pure, tested modules for parsing, pay, splits, charts and sync plans</li><li>Continuous integration on every push: type check, tests, dependency audit</li><li>A written security review with policies tested as the user, another user and signed out</li><li>Full account deletion and a published privacy policy</li></ul></div>
+    </div>
+    <p class="note" style="margin-top:16px">The source code is private. I'm happy to walk through it in an interview.</p>
+  </section>
+
+  <footer>
+    <span>Built by Cillian Ahearne</span>
+    <a href="https://ahearneswebsolutions.github.io/uniez-privacy/">Privacy policy</a>
+    <span>Fonts: Sora and Manrope (SIL Open Font License)</span>
+  </footer>
+</main>
+</body>
+</html>
